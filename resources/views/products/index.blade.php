@@ -14,20 +14,31 @@
         <table>
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th>ID</th>
                     <th>Nama</th>
-                    <th>Harga</th>
+                    <th>Deskripsi</th>
                     <th>Stok</th>
+                    <th>Harga</th>
+                    <th>Gambar</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($products as $product)
                     <tr>
-                        <td>{{ $products->firstItem() + $loop->index }}</td>
+                        <td>{{ $product->id }}</td>
                         <td>{{ $product->name }}</td>
-                        <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                        <td>{{ Str::limit($product->description, 60) ?: '-' }}</td>
                         <td>{{ $product->stock }}</td>
+                        <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                        <td>
+                            @if ($product->image)
+                                <img src="{{ $product->image }}" alt="{{ $product->name }}"
+                                     style="width:64px; height:48px; object-fit:cover; margin:0;">
+                            @else
+                                <span style="color:#9aa0b5;">-</span>
+                            @endif
+                        </td>
                         <td>
                             <div class="actions" style="margin-top:0;">
                                 <a href="{{ route('products.show', $product) }}" class="btn btn-light">Lihat</a>
